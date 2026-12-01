@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBS 초등 필수 영단어 Level 1 학습 앱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #fef9c3 0%, #fef08a 45%, #ffedd5 100%);
+            user-select: none;
+        }
+        .font-en {
+            font-family: 'Fredoka', 'Noto Sans KR', sans-serif;
+        }
+        .font-cute {
+            font-family: 'Jua', 'Noto Sans KR', sans-serif;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        @keyframes float-bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .recording-pulse {
+            animation: pulse-ring 1.5s infinite;
+        }
+        .emoji-float {
+            animation: float-bounce 2.8s ease-in-out infinite;
+        }
+        .card-shadow {
+            box-shadow: 0 14px 32px -6px rgba(245, 158, 11, 0.2), 0 8px 16px -6px rgba(234, 179, 8, 0.16);
+        }
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col text-slate-800 overflow-x-hidden">
+
+    <!-- Top Header & Day Selector -->
+    <header class="bg-white/95 backdrop-blur-md border-b-2 border-amber-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                <span class="text-2xl sm:text-3xl drop-shadow-sm shrink-0">🐥</span>
+                <h1 class="text-base sm:text-2xl font-cute text-amber-600 tracking-wide truncate">
+                    EBS 초등 필수 영단어 <span class="text-orange-500">Lv.1</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[10px] sm:text-xs font-en font-bold bg-amber-100 text-amber-800 rounded-md align-middle">VER 1.0</span>
+                </h1>
+            </div>
+            
+            <!-- Underline Style Dropdown for DAY 1 - DAY 30 -->
+            <div class="flex items-center gap-1.5 bg-amber-50 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full border border-amber-200 shrink-0">
+                <label for="day-select" class="text-xs sm:text-sm font-bold text-amber-700 hidden xs:inline">📅</label>
+                <div class="relative">
+                    <select id="day-select" class="appearance-none bg-transparent border-b-2 border-amber-500 text-amber-900 font-en font-bold text-sm sm:text-lg py-0.5 pl-1.5 pr-6 focus:outline-none focus:border-orange-500 cursor-pointer transition-colors">
+                        <!-- Options populated by JS -->
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1 text-amber-600">
+                        <svg class="fill-current h-3.5 w-3.5 sm:h-4 sm:w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Mode Tabs -->
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-0.5 pb-2 sm:pb-3">
+            <div class="grid grid-cols-4 gap-1 sm:gap-2 bg-amber-100/90 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl">
+                <button onclick="setMode('study')" id="tab-study" class="mode-tab py-1.5 sm:py-2.5 px-1 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-extrabold transition-all bg-white text-amber-700 shadow-sm leading-tight">
+                    📖 <span class="block sm:inline">단어학습</span>
+                </button>
+                <button onclick="setMode('quiz')" id="tab-quiz" class="mode-tab py-1.5 sm:py-2.5 px-1 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-extrabold transition-all text-slate-600 hover:text-amber-700 leading-tight">
+                    🧩 <span class="block sm:inline">그림퀴즈</span>
+                </button>
+                <button onclick="setMode('unscramble')" id="tab-unscramble" class="mode-tab py-1.5 sm:py-2.5 px-1 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-extrabold transition-all text-slate-600 hover:text-amber-700 leading-tight">
+                    🔤 <span class="block sm:inline">철자게임</span>
+                </button>
+                <button onclick="setMode('speaking')" id="tab-speaking" class="mode-tab py-1.5 sm:py-2.5 px-1 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-extrabold transition-all text-slate-600 hover:text-amber-700 leading-tight">
+                    🎤 <span class="block sm:inline">발음연습</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Learning Area -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-6 flex flex-col justify-between">
+        
+        <!-- Progress Bar -->
+        <div class="mb-2.5 sm:mb-4 bg-white/90 backdrop-blur-sm px-3.5 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-2xl border border-amber-100 shadow-sm">
+            <div class="flex justify-between text-[11px] sm:text-sm font-extrabold text-slate-500 mb-1">
+                <span id="day-title-badge" class="text-amber-700 flex items-center gap-1">🐥 DAY 1</span>
+                <span id="progress-text" class="text-orange-600">1 / 10</span>
+            </div>
+            <div class="w-full bg-amber-100/70 rounded-full h-2.5 sm:h-3.5 overflow-hidden p-0.5 border border-amber-200/70">
+                <div id="progress-bar" class="bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Flashcard Container -->
+        <div id="card-container" class="bg-white/95 backdrop-blur-sm rounded-3xl sm:rounded-[2rem] card-shadow border-2 sm:border-4 border-amber-100 p-4 sm:p-10 flex-1 flex flex-col items-center justify-center relative min-h-[300px] sm:min-h-[400px] transition-all">
+            <div id="card-content" class="w-full flex flex-col items-center text-center">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Toast / Feedback Message Box (Replaces alert) -->
+        <div id="feedback-box" class="mt-2 sm:mt-3 min-h-[2.25rem] sm:h-12 flex items-center justify-center">
+            <div id="feedback-msg" class="hidden px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-base font-extrabold shadow-md transition-all text-center"></div>
+        </div>
+
+        <!-- Navigation Controls (< 이전 / 다음 >) -->
+        <div class="mt-1.5 sm:mt-2 grid grid-cols-2 gap-2.5 sm:gap-4 pb-1">
+            <button id="btn-prev" onclick="prevWord()" class="btn-3d flex items-center justify-center gap-1.5 py-3 sm:py-4 px-4 sm:px-6 bg-white hover:bg-amber-50 active:bg-amber-100 text-slate-700 font-extrabold rounded-xl sm:rounded-2xl border-2 border-amber-200 transition-all disabled:opacity-40 disabled:cursor-not-allowed text-base sm:text-lg">
+                <span>&lt; 이전</span>
+            </button>
+            <button id="btn-next" onclick="nextWord()" class="btn-3d flex items-center justify-center gap-1.5 py-3 sm:py-4 px-4 sm:px-6 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold rounded-xl sm:rounded-2xl transition-all text-base sm:text-lg">
+                <span>다음 &gt;</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-2 sm:py-4 text-[11px] sm:text-xs font-medium text-amber-800/70">
+        🐥 EBS 초등 필수 영단어 Level 1 (DAY 1 ~ DAY 30) 🌻
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. Vocabulary Dataset (Level 1: DAY 1 ~ DAY 30)
+        // Matched 1:1 with Level 1 PDF Pages 1 ~ 30
+        // ==========================================
+        const vocabData = {
+            "DAY 1": [
+                { word: "my", phonetic: "[maɪ]", meaning: "나의", emoji: "🙋" },
+                { word: "brother", phonetic: "[ˈbrʌðər]", meaning: "남동생, 형, 오빠", emoji: "👦" },
+                { word: "father", phonetic: "[ˈfɑːðər]", meaning: "아버지", emoji: "👨" },
+                { word: "mother", phonetic: "[ˈmʌðər]", meaning: "어머니", emoji: "👩" },
+                { word: "grandfather", phonetic: "[ˈɡrænfɑːðər]", meaning: "할아버지", emoji: "👴" },
+                { word: "baby", phonetic: "[ˈbeɪbi]", meaning: "아기", emoji: "👶" },
+                { word: "grandmother", phonetic: "[ˈɡrænmʌðər]", meaning: "할머니", emoji: "👵" },
+                { word: "child", phonetic: "[tʃaɪld]", meaning: "어린이", emoji: "🧒" },
+                { word: "family", phonetic: "[ˈfæməli]", meaning: "가족", emoji: "👨‍👩‍👧‍👦" },
+                { word: "sister", phonetic: "[ˈsɪstər]", meaning: "누나, 언니, 여동생", emoji: "👧" }
+            ],
+            "DAY 2": [
+                { word: "hello", phonetic: "[həˈloʊ]", meaning: "안녕, 안녕하세요", emoji: "👋" },
+                { word: "night", phonetic: "[naɪt]", meaning: "밤", emoji: "🌃" },
+                { word: "good", phonetic: "[ɡʊd]", meaning: "좋은", emoji: "👍" },
+                { word: "bag", phonetic: "[bæɡ]", meaning: "가방", emoji: "🎒" },
+                { word: "evening", phonetic: "[ˈiːvnɪŋ]", meaning: "저녁", emoji: "🌆" },
+                { word: "afternoon", phonetic: "[ˌæftərˈnuːn]", meaning: "오후", emoji: "🌤️" },
+                { word: "morning", phonetic: "[ˈmɔːrnɪŋ]", meaning: "아침", emoji: "🌅" },
+                { word: "meet", phonetic: "[miːt]", meaning: "만나다", emoji: "🤝" },
+                { word: "hi", phonetic: "[haɪ]", meaning: "안녕, 안녕하세요", emoji: "😊" },
+                { word: "friend", phonetic: "[frend]", meaning: "친구", emoji: "🧑‍🤝‍🧑" }
+            ],
+            "DAY 3": [
+                { word: "mouth", phonetic: "[maʊθ]", meaning: "입", emoji: "👄" },
+                { word: "face", phonetic: "[feɪs]", meaning: "얼굴", emoji: "😊" },
+                { word: "body", phonetic: "[ˈbɑːdi]", meaning: "몸", emoji: "🧍" },
+                { word: "foot", phonetic: "[fʊt]", meaning: "발", emoji: "🦶" },
+                { word: "nose", phonetic: "[noʊz]", meaning: "코", emoji: "👃" },
+                { word: "ear", phonetic: "[ɪr]", meaning: "귀", emoji: "👂" },
+                { word: "eye", phonetic: "[aɪ]", meaning: "눈", emoji: "👁️" },
+                { word: "hand", phonetic: "[hænd]", meaning: "손", emoji: "✋" },
+                { word: "leg", phonetic: "[leɡ]", meaning: "다리", emoji: "🦵" },
+                { word: "head", phonetic: "[hed]", meaning: "머리", emoji: "🗣️" }
+            ],
+            "DAY 4": [
+                { word: "desk", phonetic: "[desk]", meaning: "책상", emoji: "📚" },
+                { word: "door", phonetic: "[dɔːr]", meaning: "문", emoji: "🚪" },
+                { word: "window", phonetic: "[ˈwɪndoʊ]", meaning: "창문", emoji: "🪟" },
+                { word: "book", phonetic: "[bʊk]", meaning: "책", emoji: "📘" },
+                { word: "bookcase", phonetic: "[ˈbʊkkeɪs]", meaning: "책장", emoji: "🗄️" },
+                { word: "this", phonetic: "[ðɪs]", meaning: "이것", emoji: "👇" },
+                { word: "lamp", phonetic: "[læmp]", meaning: "램프, 등", emoji: "🪔" },
+                { word: "that", phonetic: "[ðæt]", meaning: "저것", emoji: "👉" },
+                { word: "chair", phonetic: "[tʃer]", meaning: "의자", emoji: "🪑" },
+                { word: "bed", phonetic: "[bed]", meaning: "침대", emoji: "🛏️" }
+            ],
+            "DAY 5": [
+                { word: "up", phonetic: "[ʌp]", meaning: "위로", emoji: "⬆️" },
+                { word: "ball", phonetic: "[bɔːl]", meaning: "공", emoji: "⚽" },
+                { word: "go", phonetic: "[ɡoʊ]", meaning: "가다", emoji: "🚶" },
+                { word: "sit", phonetic: "[sɪt]", meaning: "앉다", emoji: "🪑" },
+                { word: "stop", phonetic: "[stɑːp]", meaning: "멈추다", emoji: "🛑" },
+                { word: "touch", phonetic: "[tʌtʃ]", meaning: "만지다", emoji: "👆" },
+                { word: "come", phonetic: "[kʌm]", meaning: "오다", emoji: "🏃‍♂️" },
+                { word: "dog", phonetic: "[dɔːɡ]", meaning: "개", emoji: "🐶" },
+                { word: "stand", phonetic: "[stænd]", meaning: "서다", emoji: "🧍" },
+                { word: "down", phonetic: "[daʊn]", meaning: "아래로", emoji: "⬇️" }
+            ],
+            "DAY 6": [
+                { word: "crayon", phonetic: "[ˈkreɪɑːn]", meaning: "크레용", emoji: "🖍️" },
+                { word: "doll", phonetic: "[dɑːl]", meaning: "인형", emoji: "🪆" },
+                { word: "eraser", phonetic: "[ɪˈreɪsər]", meaning: "지우개", emoji: "🧼" },
+                { word: "buy", phonetic: "[baɪ]", meaning: "사다", emoji: "🛍️" },
+                { word: "ruler", phonetic: "[ˈruːlər]", meaning: "자", emoji: "📏" },
+                { word: "scissors", phonetic: "[ˈsɪzərz]", meaning: "가위", emoji: "✂️" },
+                { word: "pen", phonetic: "[pen]", meaning: "펜", emoji: "🖊️" },
+                { word: "glue stick", phonetic: "[ˈɡluː stɪk]", meaning: "딱풀", emoji: "🧴" },
+                { word: "notebook", phonetic: "[ˈnoʊtbʊk]", meaning: "공책", emoji: "📓" },
+                { word: "pencil", phonetic: "[ˈpensl]", meaning: "연필", emoji: "✏️" }
+            ],
+            "DAY 7": [
+                { word: "color", phonetic: "[ˈkʌlər]", meaning: "색깔; ~에 색칠하다", emoji: "🌈" },
+                { word: "green", phonetic: "[ɡriːn]", meaning: "초록색; 초록의", emoji: "🟢" },
+                { word: "blue", phonetic: "[bluː]", meaning: "파란색; 파란", emoji: "🔵" },
+                { word: "pink", phonetic: "[pɪŋk]", meaning: "분홍색; 분홍의", emoji: "🩷" },
+                { word: "red", phonetic: "[red]", meaning: "빨간색; 빨간", emoji: "🔴" },
+                { word: "purple", phonetic: "[ˈpɜːrpl]", meaning: "보라색; 보라색의", emoji: "🟣" },
+                { word: "white", phonetic: "[waɪt]", meaning: "흰색; 흰색의", emoji: "⬜" },
+                { word: "black", phonetic: "[blæk]", meaning: "검은색; 검은", emoji: "⬛" },
+                { word: "orange", phonetic: "[ˈɔːrɪndʒ]", meaning: "주황색; 주황색의", emoji: "🟠" },
+                { word: "yellow", phonetic: "[ˈjeloʊ]", meaning: "노란색; 노란", emoji: "🟡" }
+            ],
+            "DAY 8": [
+                { word: "nine", phonetic: "[naɪn]", meaning: "아홉; 아홉의", emoji: "9️⃣" },
+                { word: "five", phonetic: "[faɪv]", meaning: "다섯; 다섯의", emoji: "5️⃣" },
+                { word: "four", phonetic: "[fɔːr]", meaning: "넷; 넷의", emoji: "4️⃣" },
+                { word: "one", phonetic: "[wʌn]", meaning: "하나; 하나의", emoji: "1️⃣" },
+                { word: "six", phonetic: "[sɪks]", meaning: "여섯; 여섯의", emoji: "6️⃣" },
+                { word: "eleven", phonetic: "[ɪˈlevn]", meaning: "열하나; 열하나의", emoji: "1️⃣1️⃣" },
+                { word: "seven", phonetic: "[ˈsevn]", meaning: "일곱; 일곱의", emoji: "7️⃣" },
+                { word: "eight", phonetic: "[eɪt]", meaning: "여덟; 여덟의", emoji: "8️⃣" },
+                { word: "twelve", phonetic: "[twelv]", meaning: "열둘; 열둘의", emoji: "1️⃣2️⃣" },
+                { word: "three", phonetic: "[θriː]", meaning: "셋; 셋의", emoji: "3️⃣" }
+            ],
+            "DAY 9": [
+                { word: "tomato", phonetic: "[təˈmeɪtoʊ]", meaning: "토마토", emoji: "🍅" },
+                { word: "apple", phonetic: "[ˈæpl]", meaning: "사과", emoji: "🍎" },
+                { word: "carrot", phonetic: "[ˈkærət]", meaning: "당근", emoji: "🥕" },
+                { word: "grape", phonetic: "[ɡreɪp]", meaning: "포도", emoji: "🍇" },
+                { word: "like", phonetic: "[laɪk]", meaning: "좋아하다", emoji: "❤️" },
+                { word: "vegetable", phonetic: "[ˈvedʒtəbl]", meaning: "채소", emoji: "🥦" },
+                { word: "strawberry", phonetic: "[ˈstrɔːberi]", meaning: "딸기", emoji: "🍓" },
+                { word: "potato", phonetic: "[pəˈteɪtoʊ]", meaning: "감자", emoji: "🥔" },
+                { word: "fruit", phonetic: "[fruːt]", meaning: "과일", emoji: "🧺" },
+                { word: "banana", phonetic: "[bəˈnænə]", meaning: "바나나", emoji: "🍌" }
+            ],
+            "DAY 10": [
+                { word: "cow", phonetic: "[kaʊ]", meaning: "소", emoji: "🐄" },
+                { word: "duck", phonetic: "[dʌk]", meaning: "오리", emoji: "🦆" },
+                { word: "chicken", phonetic: "[ˈtʃɪkɪn]", meaning: "닭", emoji: "🐔" },
+                { word: "butterfly", phonetic: "[ˈbʌtərflaɪ]", meaning: "나비", emoji: "🦋" },
+                { word: "sing", phonetic: "[sɪŋ]", meaning: "노래하다", emoji: "🎶" },
+                { word: "mouse", phonetic: "[maʊs]", meaning: "쥐", emoji: "🐭" },
+                { word: "horse", phonetic: "[hɔːrs]", meaning: "말", emoji: "🐴" },
+                { word: "rabbit", phonetic: "[ˈræbɪt]", meaning: "토끼", emoji: "🐰" },
+                { word: "cat", phonetic: "[kæt]", meaning: "고양이", emoji: "🐱" },
+                { word: "bird", phonetic: "[bɜːrd]", meaning: "새", emoji: "🐦" }
+            ],
+            "DAY 11": [
+                { word: "light", phonetic: "[laɪt]", meaning: "가벼운", emoji: "🪶" },
+                { word: "fat", phonetic: "[fæt]", meaning: "뚱뚱한; 지방", emoji: "🍔" },
+                { word: "short", phonetic: "[ʃɔːrt]", meaning: "키가 작은, 짧은", emoji: "🤏" },
+                { word: "tall", phonetic: "[tɔːl]", meaning: "키가 큰", emoji: "🦒" },
+                { word: "young", phonetic: "[jʌŋ]", meaning: "어린, 젊은", emoji: "🧒" },
+                { word: "heavy", phonetic: "[ˈhevi]", meaning: "무거운", emoji: "🏋️" },
+                { word: "small", phonetic: "[smɔːl]", meaning: "작은", emoji: "🐁" },
+                { word: "slim", phonetic: "[slɪm]", meaning: "날씬한", emoji: "🎋" },
+                { word: "big", phonetic: "[bɪɡ]", meaning: "큰", emoji: "🐘" },
+                { word: "old", phonetic: "[oʊld]", meaning: "나이 많은, 늙은", emoji: "👴" }
+            ],
+            "DAY 12": [
+                { word: "wear", phonetic: "[wer]", meaning: "입다", emoji: "👕" },
+                { word: "shoes", phonetic: "[ʃuːz]", meaning: "신발", emoji: "👟" },
+                { word: "socks", phonetic: "[sɑːks]", meaning: "양말", emoji: "🧦" },
+                { word: "T-shirt", phonetic: "[ˈtiː ʃɜːrt]", meaning: "티셔츠", emoji: "👕" },
+                { word: "cap", phonetic: "[kæp]", meaning: "모자", emoji: "🧢" },
+                { word: "coat", phonetic: "[koʊt]", meaning: "코트", emoji: "🧥" },
+                { word: "hat", phonetic: "[hæt]", meaning: "(챙이 있는) 모자", emoji: "🎩" },
+                { word: "expensive", phonetic: "[ɪkˈspensɪv]", meaning: "비싼", emoji: "💎" },
+                { word: "pants", phonetic: "[pænts]", meaning: "바지", emoji: "👖" },
+                { word: "skirt", phonetic: "[skɜːrt]", meaning: "치마", emoji: "👗" }
+            ],
+            "DAY 13": [
+                { word: "mirror", phonetic: "[ˈmɪrər]", meaning: "거울", emoji: "🪞" },
+                { word: "brush", phonetic: "[brʌʃ]", meaning: "빗", emoji: "🪮" },
+                { word: "album", phonetic: "[ˈælbəm]", meaning: "앨범", emoji: "📔" },
+                { word: "dish", phonetic: "[dɪʃ]", meaning: "접시", emoji: "🍽️" },
+                { word: "clock", phonetic: "[klɑːk]", meaning: "시계", emoji: "⏰" },
+                { word: "fork", phonetic: "[fɔːrk]", meaning: "포크", emoji: "🍴" },
+                { word: "watch", phonetic: "[wɑːtʃ]", meaning: "손목시계", emoji: "⌚" },
+                { word: "spoon", phonetic: "[spuːn]", meaning: "숟가락", emoji: "🥄" },
+                { word: "thing", phonetic: "[θɪŋ]", meaning: "물건", emoji: "📦" },
+                { word: "cup", phonetic: "[kʌp]", meaning: "컵", emoji: "🥤" }
+            ],
+            "DAY 14": [
+                { word: "on", phonetic: "[ɑːn]", meaning: "~ 위에", emoji: "⬆️" },
+                { word: "behind", phonetic: "[bɪˈhaɪnd]", meaning: "~ 뒤에", emoji: "🔙" },
+                { word: "next to", phonetic: "[ˈnekst tuː]", meaning: "~ 옆에", emoji: "➡️" },
+                { word: "where", phonetic: "[wer]", meaning: "어디에, 어디서, 어디로", emoji: "🗺️" },
+                { word: "under", phonetic: "[ˈʌndər]", meaning: "~ 아래에", emoji: "⬇️" },
+                { word: "in front of", phonetic: "[ɪn ˈfrʌnt əv]", meaning: "~ 앞에", emoji: " সামনে" },
+                { word: "here", phonetic: "[hɪr]", meaning: "여기에", emoji: "📍" },
+                { word: "between", phonetic: "[bɪˈtwiːn]", meaning: "~ 사이에", emoji: "↔️" },
+                { word: "there", phonetic: "[ðer]", meaning: "거기에; 저기에", emoji: "👉" },
+                { word: "in", phonetic: "[ɪn]", meaning: "~ 안에", emoji: "📥" }
+            ],
+            "DAY 15": [
+                { word: "lunch", phonetic: "[lʌntʃ]", meaning: "점심 식사", emoji: "🍱" },
+                { word: "bread", phonetic: "[bred]", meaning: "빵", emoji: "🍞" },
+                { word: "cheese", phonetic: "[tʃiːz]", meaning: "치즈", emoji: "🧀" },
+                { word: "eat", phonetic: "[iːt]", meaning: "먹다", emoji: "🍽️" },
+                { word: "delicious", phonetic: "[dɪˈlɪʃəs]", meaning: "맛있는", emoji: "😋" },
+                { word: "dinner", phonetic: "[ˈdɪnər]", meaning: "저녁 식사", emoji: "🍛" },
+                { word: "salad", phonetic: "[ˈsæləd]", meaning: "샐러드", emoji: "🥗" },
+                { word: "breakfast", phonetic: "[ˈbrekfəst]", meaning: "아침 식사", emoji: "🥞" },
+                { word: "rice", phonetic: "[raɪs]", meaning: "밥", emoji: "🍚" },
+                { word: "steak", phonetic: "[steɪk]", meaning: "스테이크", emoji: "🥩" }
+            ],
+            "DAY 16": [
+                { word: "drink", phonetic: "[drɪŋk]", meaning: "마시다; 음료", emoji: "🥤" },
+                { word: "hot", phonetic: "[hɑːt]", meaning: "더운, 뜨거운", emoji: "🔥" },
+                { word: "milk", phonetic: "[mɪlk]", meaning: "우유", emoji: "🥛" },
+                { word: "juice", phonetic: "[dʒuːs]", meaning: "주스", emoji: "🧃" },
+                { word: "tea", phonetic: "[tiː]", meaning: "차, 홍차", emoji: "🍵" },
+                { word: "thirsty", phonetic: "[ˈθɜːrsti]", meaning: "목이 마른", emoji: "🥵" },
+                { word: "coffee", phonetic: "[ˈkɔːfi]", meaning: "커피", emoji: "☕" },
+                { word: "cold", phonetic: "[koʊld]", meaning: "추운, 차가운", emoji: "🧊" },
+                { word: "coin", phonetic: "[kɔɪn]", meaning: "동전", emoji: "🪙" },
+                { word: "water", phonetic: "[ˈwɔːtər]", meaning: "물", emoji: "💧" }
+            ],
+            "DAY 17": [
+                { word: "rainbow", phonetic: "[ˈreɪnboʊ]", meaning: "무지개", emoji: "🌈" },
+                { word: "nature", phonetic: "[ˈneɪtʃər]", meaning: "자연", emoji: "🌿" },
+                { word: "sun", phonetic: "[sʌn]", meaning: "해", emoji: "☀️" },
+                { word: "moon", phonetic: "[muːn]", meaning: "달", emoji: "🌙" },
+                { word: "look at", phonetic: "[ˈlʊk æt]", meaning: "~을 보다", emoji: "👀" },
+                { word: "sky", phonetic: "[skaɪ]", meaning: "하늘", emoji: "🌌" },
+                { word: "star", phonetic: "[stɑːr]", meaning: "별", emoji: "⭐" },
+                { word: "cloud", phonetic: "[klaʊd]", meaning: "구름", emoji: "☁️" },
+                { word: "mountain", phonetic: "[ˈmaʊntn]", meaning: "산", emoji: "⛰️" },
+                { word: "river", phonetic: "[ˈrɪvər]", meaning: "강", emoji: "🏞️" }
+            ],
+            "DAY 18": [
+                { word: "interesting", phonetic: "[ˈɪntrəstɪŋ]", meaning: "재미있는", emoji: "🤩" },
+                { word: "math", phonetic: "[mæθ]", meaning: "수학", emoji: "➗" },
+                { word: "art", phonetic: "[ɑːrt]", meaning: "미술", emoji: "🎨" },
+                { word: "Korean", phonetic: "[kəˈriːən]", meaning: "한국어", emoji: "🇰🇷" },
+                { word: "science", phonetic: "[ˈsaɪəns]", meaning: "과학", emoji: "🔬" },
+                { word: "English", phonetic: "[ˈɪŋɡlɪʃ]", meaning: "영어", emoji: "🔤" },
+                { word: "history", phonetic: "[ˈhɪstəri]", meaning: "역사", emoji: "🏛️" },
+                { word: "P.E.", phonetic: "[ˌpiː ˈiː]", meaning: "체육", emoji: "🏃" },
+                { word: "music", phonetic: "[ˈmjuːzɪk]", meaning: "음악", emoji: "🎵" },
+                { word: "class", phonetic: "[klæs]", meaning: "수업", emoji: "🏫" }
+            ],
+            "DAY 19": [
+                { word: "elephant", phonetic: "[ˈelɪfənt]", meaning: "코끼리", emoji: "🐘" },
+                { word: "turtle", phonetic: "[ˈtɜːrtl]", meaning: "거북이", emoji: "🐢" },
+                { word: "see", phonetic: "[siː]", meaning: "보다", emoji: "👁️" },
+                { word: "monkey", phonetic: "[ˈmʌŋki]", meaning: "원숭이", emoji: "🐒" },
+                { word: "tiger", phonetic: "[ˈtaɪɡər]", meaning: "호랑이", emoji: "🐯" },
+                { word: "zoo", phonetic: "[zuː]", meaning: "동물원", emoji: "🦁" },
+                { word: "lion", phonetic: "[ˈlaɪən]", meaning: "사자", emoji: "🦁" },
+                { word: "giraffe", phonetic: "[dʒəˈræf]", meaning: "기린", emoji: "🦒" },
+                { word: "animal", phonetic: "[ˈænɪml]", meaning: "동물", emoji: "🐾" },
+                { word: "bear", phonetic: "[ber]", meaning: "곰", emoji: "🐻" }
+            ],
+            "DAY 20": [
+                { word: "kick", phonetic: "[kɪk]", meaning: "(발로) 차다", emoji: "⚽" },
+                { word: "jump", phonetic: "[dʒʌmp]", meaning: "점프하다", emoji: "🦘" },
+                { word: "swim", phonetic: "[swɪm]", meaning: "수영하다", emoji: "🏊" },
+                { word: "walk", phonetic: "[wɔːk]", meaning: "걷다", emoji: "🚶‍♀️" },
+                { word: "dive", phonetic: "[daɪv]", meaning: "(물속으로) 뛰어들다", emoji: "🤿" },
+                { word: "fly", phonetic: "[flaɪ]", meaning: "날다, 날리다", emoji: "🕊️" },
+                { word: "dance", phonetic: "[dæns]", meaning: "춤추다; 춤", emoji: "💃" },
+                { word: "run", phonetic: "[rʌn]", meaning: "달리다", emoji: "🏃" },
+                { word: "climb", phonetic: "[klaɪm]", meaning: "오르다", emoji: "🧗" },
+                { word: "skate", phonetic: "[skeɪt]", meaning: "스케이트를 타다", emoji: "⛸️" }
+            ],
+            "DAY 21": [
+                { word: "wash", phonetic: "[wɑːʃ]", meaning: "씻다", emoji: "🧼" },
+                { word: "open", phonetic: "[ˈoʊpən]", meaning: "열다", emoji: "📖" },
+                { word: "close", phonetic: "[kloʊz]", meaning: "닫다", emoji: "🚪" },
+                { word: "clean", phonetic: "[kliːn]", meaning: "닦다, 청소하다", emoji: "🧹" },
+                { word: "hang", phonetic: "[hæŋ]", meaning: "걸다", emoji: "🪝" },
+                { word: "bake", phonetic: "[beɪk]", meaning: "굽다", emoji: "🧁" },
+                { word: "trash", phonetic: "[træʃ]", meaning: "쓰레기", emoji: "🗑️" },
+                { word: "take out", phonetic: "[ˈteɪk aʊt]", meaning: "(쓰레기를) 내다 버리다", emoji: "🚮" },
+                { word: "fix", phonetic: "[fɪks]", meaning: "고치다", emoji: "🔧" },
+                { word: "make", phonetic: "[meɪk]", meaning: "만들다", emoji: "🛠️" }
+            ],
+            "DAY 22": [
+                { word: "train", phonetic: "[treɪn]", meaning: "기차", emoji: "🚆" },
+                { word: "subway", phonetic: "[ˈsʌbweɪ]", meaning: "지하철", emoji: "🚇" },
+                { word: "by", phonetic: "[baɪ]", meaning: "~을 타고", emoji: "🚌" },
+                { word: "ride", phonetic: "[raɪd]", meaning: "타다", emoji: "🚴" },
+                { word: "bus", phonetic: "[bʌs]", meaning: "버스", emoji: "🚌" },
+                { word: "on foot", phonetic: "[ɑːn ˈfʊt]", meaning: "걸어서", emoji: "👟" },
+                { word: "ship", phonetic: "[ʃɪp]", meaning: "배", emoji: "🚢" },
+                { word: "car", phonetic: "[kɑːr]", meaning: "자동차", emoji: "🚗" },
+                { word: "bike", phonetic: "[baɪk]", meaning: "자전거", emoji: "🚲" },
+                { word: "airplane", phonetic: "[ˈerpleɪn]", meaning: "비행기", emoji: "✈️" }
+            ],
+            "DAY 23": [
+                { word: "bakery", phonetic: "[ˈbeɪkəri]", meaning: "빵집, 제과점", emoji: "🥐" },
+                { word: "near", phonetic: "[nɪr]", meaning: "가까운, 근처에", emoji: "📍" },
+                { word: "far", phonetic: "[fɑːr]", meaning: "먼, 멀리", emoji: "🔭" },
+                { word: "supermarket", phonetic: "[ˈsuːpərmɑːrkɪt]", meaning: "슈퍼마켓", emoji: "🛒" },
+                { word: "bookstore", phonetic: "[ˈbʊkstɔːr]", meaning: "서점", emoji: "📚" },
+                { word: "bank", phonetic: "[bæŋk]", meaning: "은행", emoji: "🏦" },
+                { word: "hospital", phonetic: "[ˈhɑːspɪtl]", meaning: "병원", emoji: "🏥" },
+                { word: "park", phonetic: "[pɑːrk]", meaning: "공원", emoji: "🏞️" },
+                { word: "restaurant", phonetic: "[ˈrestrɑːnt]", meaning: "식당, 음식점", emoji: "🍽️" },
+                { word: "school", phonetic: "[skuːl]", meaning: "학교", emoji: "🏫" }
+            ],
+            "DAY 24": [
+                { word: "basketball", phonetic: "[ˈbæskɪtbɔːl]", meaning: "농구", emoji: "🏀" },
+                { word: "soccer", phonetic: "[ˈsɑːkər]", meaning: "축구", emoji: "⚽" },
+                { word: "lose", phonetic: "[luːz]", meaning: "지다, 잃다", emoji: "😢" },
+                { word: "game", phonetic: "[ɡeɪm]", meaning: "경기, 게임", emoji: "🎮" },
+                { word: "baseball", phonetic: "[ˈbeɪsbɔːl]", meaning: "야구", emoji: "⚾" },
+                { word: "tennis", phonetic: "[ˈtenɪs]", meaning: "테니스", emoji: "🎾" },
+                { word: "volleyball", phonetic: "[ˈvɑːlibɔːl]", meaning: "배구", emoji: "🏐" },
+                { word: "badminton", phonetic: "[ˈbædmɪntən]", meaning: "배드민턴", emoji: "🏸" },
+                { word: "play", phonetic: "[pleɪ]", meaning: "놀다, (운동·악기를) 하다", emoji: "🏅" },
+                { word: "win", phonetic: "[wɪn]", meaning: "이기다", emoji: "🏆" }
+            ],
+            "DAY 25": [
+                { word: "stormy", phonetic: "[ˈstɔːrmi]", meaning: "폭풍우가 치는", emoji: "⛈️" },
+                { word: "outside", phonetic: "[ˌaʊtˈsaɪd]", meaning: "밖에, 바깥에", emoji: "🏕️" },
+                { word: "windy", phonetic: "[ˈwɪndi]", meaning: "바람이 부는", emoji: "🌬️" },
+                { word: "umbrella", phonetic: "[ʌmˈbrelə]", meaning: "우산", emoji: "☂️" },
+                { word: "foggy", phonetic: "[ˈfɔːɡi]", meaning: "안개가 낀", emoji: "🌫️" },
+                { word: "cloudy", phonetic: "[ˈklaʊdi]", meaning: "구름이 낀, 흐린", emoji: "☁️" },
+                { word: "weather", phonetic: "[ˈweðər]", meaning: "날씨", emoji: "🌤️" },
+                { word: "sunny", phonetic: "[ˈsʌni]", meaning: "화창한, 맑은", emoji: "☀️" },
+                { word: "snowy", phonetic: "[ˈsnoʊi]", meaning: "눈이 오는", emoji: "❄️" },
+                { word: "rainy", phonetic: "[ˈreɪni]", meaning: "비가 오는", emoji: "🌧️" }
+            ],
+            "DAY 26": [
+                { word: "farmer", phonetic: "[ˈfɑːrmər]", meaning: "농부", emoji: "👩‍🌾" },
+                { word: "singer", phonetic: "[ˈsɪŋər]", meaning: "가수", emoji: "🎤" },
+                { word: "nurse", phonetic: "[nɜːrs]", meaning: "간호사", emoji: "👩‍⚕️" },
+                { word: "designer", phonetic: "[dɪˈzaɪnər]", meaning: "디자이너", emoji: "👗" },
+                { word: "doctor", phonetic: "[ˈdɑːktər]", meaning: "의사", emoji: "🩺" },
+                { word: "painter", phonetic: "[ˈpeɪntər]", meaning: "화가", emoji: "🧑‍🎨" },
+                { word: "police officer", phonetic: "[pəˈliːs ˌɔːfɪsər]", meaning: "경찰관", emoji: "👮" },
+                { word: "cook", phonetic: "[kʊk]", meaning: "요리사; 요리하다", emoji: "👨‍🍳" },
+                { word: "scientist", phonetic: "[ˈsaɪəntɪst]", meaning: "과학자", emoji: "👩‍🔬" },
+                { word: "firefighter", phonetic: "[ˈfaɪərfaɪtər]", meaning: "소방관", emoji: "🧑‍🚒" }
+            ],
+            "DAY 27": [
+                { word: "creative", phonetic: "[kriˈeɪtɪv]", meaning: "창의적인", emoji: "💡" },
+                { word: "on time", phonetic: "[ɑːn ˈtaɪm]", meaning: "제시간에, 정각에", emoji: "⏰" },
+                { word: "honest", phonetic: "[ˈɑːnɪst]", meaning: "정직한", emoji: "😇" },
+                { word: "lazy", phonetic: "[ˈleɪzi]", meaning: "게으른", emoji: "🦥" },
+                { word: "careful", phonetic: "[ˈkerfl]", meaning: "조심스러운, 주의 깊은", emoji: "🧐" },
+                { word: "funny", phonetic: "[ˈfʌni]", meaning: "웃기는, 재미있는", emoji: "🤣" },
+                { word: "noisy", phonetic: "[ˈnɔɪzi]", meaning: "시끄러운", emoji: "📢" },
+                { word: "shy", phonetic: "[ʃaɪ]", meaning: "수줍음을 타는", emoji: "😳" },
+                { word: "kind", phonetic: "[kaɪnd]", meaning: "친절한", emoji: "🤗" },
+                { word: "smart", phonetic: "[smɑːrt]", meaning: "똑똑한", emoji: "🤓" }
+            ],
+            "DAY 28": [
+                { word: "flower", phonetic: "[ˈflaʊər]", meaning: "꽃", emoji: "🌸" },
+                { word: "stone", phonetic: "[stoʊn]", meaning: "돌", emoji: "🪨" },
+                { word: "pot", phonetic: "[pɑːt]", meaning: "화분, 냄비", emoji: "🪴" },
+                { word: "need", phonetic: "[niːd]", meaning: "필요로 하다", emoji: "🙏" },
+                { word: "air", phonetic: "[er]", meaning: "공기", emoji: "💨" },
+                { word: "plant", phonetic: "[plænt]", meaning: "식물; 심다", emoji: "🌱" },
+                { word: "tree", phonetic: "[triː]", meaning: "나무", emoji: "🌳" },
+                { word: "leaf", phonetic: "[liːf]", meaning: "나뭇잎", emoji: "🍃" },
+                { word: "vase", phonetic: "[veɪs]", meaning: "꽃병", emoji: "🏺" },
+                { word: "sunlight", phonetic: "[ˈsʌnlaɪt]", meaning: "햇빛", emoji: "☀️" }
+            ],
+            "DAY 29": [
+                { word: "surprised", phonetic: "[sərˈpraɪzd]", meaning: "놀란", emoji: "😲" },
+                { word: "sick", phonetic: "[sɪk]", meaning: "아픈", emoji: "🤒" },
+                { word: "proud", phonetic: "[praʊd]", meaning: "자랑스러운", emoji: "🥹" },
+                { word: "hungry", phonetic: "[ˈhʌŋɡri]", meaning: "배고픈", emoji: "🤤" },
+                { word: "sad", phonetic: "[sæd]", meaning: "슬픈", emoji: "😢" },
+                { word: "worried", phonetic: "[ˈwɜːrid]", meaning: "걱정하는", emoji: "😟" },
+                { word: "excited", phonetic: "[ɪkˈsaɪtɪd]", meaning: "신난, 흥분한", emoji: "🤩" },
+                { word: "tired", phonetic: "[ˈtaɪərd]", meaning: "피곤한", emoji: "🥱" },
+                { word: "happy", phonetic: "[ˈhæpi]", meaning: "행복한", emoji: "😄" },
+                { word: "full", phonetic: "[fʊl]", meaning: "배부른, 가득 찬", emoji: "😋" }
+            ],
+            "DAY 30": [
+                { word: "know", phonetic: "[noʊ]", meaning: "알다", emoji: "💡" },
+                { word: "adult", phonetic: "[əˈdʌlt]", meaning: "어른, 성인", emoji: "🧑" },
+                { word: "man", phonetic: "[mæn]", meaning: "남자", emoji: "👨" },
+                { word: "teen", phonetic: "[tiːn]", meaning: "십대", emoji: "🧑‍🎓" },
+                { word: "student", phonetic: "[ˈstuːdnt]", meaning: "학생", emoji: "🎒" },
+                { word: "boy", phonetic: "[bɔɪ]", meaning: "소년, 남자아이", emoji: "👦" },
+                { word: "teacher", phonetic: "[ˈtiːtʃər]", meaning: "선생님", emoji: "👩‍🏫" },
+                { word: "girl", phonetic: "[ɡɜːrl]", meaning: "소녀, 여자아이", emoji: "👧" },
+                { word: "people", phonetic: "[ˈpiːpl]", meaning: "사람들", emoji: "👥" },
+                { word: "woman", phonetic: "[ˈwʊmən]", meaning: "여자", emoji: "👩" }
+            ]
+        };
+
+        // ==========================================
+        // 2. App State Management
+        // ==========================================
+        let currentDay = "DAY 1";
+        let currentMode = "study"; // 'study' | 'quiz' | 'unscramble' | 'speaking'
+        
+        // Fisher-Yates shuffle helper to randomize word order per mode
+        function getShuffledDayWords(day) {
+            const list = [...(vocabData[day] || [])];
+            for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+            }
+            return list;
+        }
+
+        let modeProgress = {
+            study: { index: 0, completed: new Set(), words: [] },
+            quiz: { index: 0, completed: new Set(), words: [] },
+            unscramble: { index: 0, completed: new Set(), words: [] },
+            speaking: { index: 0, completed: new Set(), words: [] }
+        };
+        
+        let quizOptions = [];
+        let quizSelectedWord = null;
+        let quizWrongWords = new Set();
+        let quizAttempts = 0;
+        let scrambleLetters = [];
+        let selectedLetters = [];
+        let scrambleAttempts = 0;
+        let isRecording = false;
+        let recognition = null;
+
+        // ==========================================
+        // 3. Initialization & Event Listeners
+        // ==========================================
+        window.onload = () => {
+            initDayDropdown();
+            resetAllModesForDay();
+            initSpeechRecognition();
+            renderCard();
+        };
+
+        function initDayDropdown() {
+            const select = document.getElementById("day-select");
+            Object.keys(vocabData).forEach(day => {
+                const option = document.createElement("option");
+                option.value = day;
+                option.textContent = day;
+                select.appendChild(option);
+            });
+
+            select.addEventListener("change", (e) => {
+                currentDay = e.target.value;
+                resetAllModesForDay();
+                resetModeStates();
+                renderCard();
+            });
+        }
+
+        function resetAllModesForDay() {
+            modeProgress = {
+                study: { index: 0, completed: new Set(), words: getShuffledDayWords(currentDay) },
+                quiz: { index: 0, completed: new Set(), words: getShuffledDayWords(currentDay) },
+                unscramble: { index: 0, completed: new Set(), words: getShuffledDayWords(currentDay) },
+                speaking: { index: 0, completed: new Set(), words: getShuffledDayWords(currentDay) }
+            };
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            modeProgress[mode] = { index: 0, completed: new Set(), words: getShuffledDayWords(currentDay) };
+            resetModeStates();
+
+            document.querySelectorAll(".mode-tab").forEach(btn => {
+                btn.classList.remove("bg-white", "text-amber-700", "shadow-sm");
+                btn.classList.add("text-slate-600");
+            });
+            const activeTab = document.getElementById(`tab-${mode}`);
+            activeTab.classList.remove("text-slate-600");
+            activeTab.classList.add("bg-white", "text-amber-700", "shadow-sm");
+
+            renderCard();
+        }
+
+        function resetModeStates() {
+            quizOptions = [];
+            quizSelectedWord = null;
+            quizWrongWords = new Set();
+            quizAttempts = 0;
+            scrambleLetters = [];
+            selectedLetters = [];
+            scrambleAttempts = 0;
+            stopRecording();
+            hideFeedback();
+        }
+
+        function getCurrentState() {
+            return modeProgress[currentMode];
+        }
+
+        function getCurrentWordObj() {
+            const state = getCurrentState();
+            return state.words[state.index];
+        }
+
+        function prevWord() {
+            const state = getCurrentState();
+            if (state.index > 0) {
+                state.index--;
+                resetModeStates();
+                renderCard();
+            }
+        }
+
+        function nextWord() {
+            const state = getCurrentState();
+            const list = state.words;
+
+            if (currentMode === "study") {
+                state.completed.add(state.index);
+            }
+
+            if (state.index < list.length - 1) {
+                state.index++;
+                resetModeStates();
+                renderCard();
+            } else {
+                updateProgressBar();
+                playFeedbackSound("success");
+                showFeedback(`🎉 ${currentDay}의 현재 파트를 모두 완료했습니다!`, "success");
+            }
+        }
+
+        function updateProgressBar() {
+            const state = getCurrentState();
+            const list = state.words;
+            const completedCount = state.completed.size;
+            const percentage = (completedCount / list.length) * 100;
+
+            document.getElementById("day-title-badge").textContent = `🐥 ${currentDay} (${getModeLabel(currentMode)})`;
+            document.getElementById("progress-text").textContent = `${state.index + 1}번 문제 · 완료 ${completedCount} / ${list.length}`;
+            document.getElementById("progress-bar").style.width = `${percentage}%`;
+            document.getElementById("btn-prev").disabled = (state.index === 0);
+        }
+
+        function getModeLabel(mode) {
+            const labels = {
+                study: "1. 단어 학습",
+                quiz: "2. 그림·뜻 퀴즈",
+                unscramble: "3. 철자 맞추기",
+                speaking: "4. 발음 연습"
+            };
+            return labels[mode] || "";
+        }
+
+        // ==========================================
+        // 4. Web Audio Sound Effects & TTS Engine
+        // ==========================================
+        let audioCtx = null;
+
+        function playFeedbackSound(type) {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                if (type === "success") {
+                    // 딩-동-댕-동 (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+
+                        gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+                        gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.11 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.28);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.11);
+                        osc.stop(now + idx * 0.11 + 0.3);
+                    });
+                } else {
+                    // 땡! (낮은 부저음)
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(165, now);
+                    osc.frequency.linearRampToValueAtTime(135, now + 0.28);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.34);
+                }
+            } catch (e) {
+                console.warn("Audio feedback error:", e);
+            }
+        }
+
+        function speakWord(text) {
+            if (!('speechSynthesis' in window)) {
+                showFeedback("이 브라우저는 음성 합성을 지원하지 않습니다.", "error");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ==========================================
+        // 5. Render Card Logic per Mode
+        // ==========================================
+        function renderCard(options = {}) {
+            const { autoSpeak = true, preserveState = false } = options;
+            const wordObj = getCurrentWordObj();
+            const container = document.getElementById("card-content");
+
+            updateProgressBar();
+
+            if (currentMode === "study") {
+                renderStudyMode(container, wordObj, autoSpeak);
+            } else if (currentMode === "quiz") {
+                renderQuizMode(container, wordObj, autoSpeak, preserveState);
+            } else if (currentMode === "unscramble") {
+                renderUnscrambleMode(container, wordObj, autoSpeak, preserveState);
+            } else if (currentMode === "speaking") {
+                renderSpeakingMode(container, wordObj);
+            }
+        }
+
+        // Mode 1: 단어 철자[발음기호] + 그림 + 한국어 뜻 + 발음 듣기
+        function renderStudyMode(container, wordObj, autoSpeak) {
+            const state = getCurrentState();
+            state.completed.add(state.index);
+            updateProgressBar();
+
+            container.innerHTML = `
+                <div class="w-28 h-28 sm:w-44 sm:h-44 bg-gradient-to-b from-amber-50 to-yellow-100/80 border-3 sm:border-4 border-amber-200 rounded-3xl sm:rounded-[2rem] flex items-center justify-center mb-3.5 sm:mb-5 shadow-inner cursor-pointer hover:scale-105 transition-transform" onclick="speakWord('${wordObj.word.replace(/'/g, "\\'")}')">
+                    <span class="text-6xl sm:text-8xl emoji-float">${wordObj.emoji}</span>
+                </div>
+                <div class="flex items-center justify-center gap-2.5 sm:gap-3 mb-1">
+                    <h2 class="font-en text-3xl sm:text-5xl font-bold text-slate-800 tracking-wide">${wordObj.word}</h2>
+                    <button onclick="speakWord('${wordObj.word.replace(/'/g, "\\'")}')" class="btn-3d p-2.5 sm:p-3 bg-amber-400 hover:bg-amber-500 text-white rounded-xl sm:rounded-2xl transition-colors" title="발음 듣기">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="text-base sm:text-xl font-medium text-amber-700 mb-4 sm:mb-6 font-mono">${wordObj.phonetic}</p>
+                <div class="bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-amber-200 px-6 sm:px-8 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-sm">
+                    <p class="text-xl sm:text-3xl font-black text-amber-950">${wordObj.meaning}</p>
+                </div>
+            `;
+            if (autoSpeak) {
+                setTimeout(() => speakWord(wordObj.word), 200);
+            }
+        }
+
+        function getCumulativeVocabPool() {
+            const dayNum = parseInt(currentDay.replace("DAY ", ""), 10);
+            let pool = [];
+            for (let d = 1; d <= dayNum; d++) {
+                const dayKey = `DAY ${d}`;
+                if (vocabData[dayKey]) {
+                    pool = pool.concat(vocabData[dayKey]);
+                }
+            }
+            return pool;
+        }
+
+        function generateQuizOptions(targetWordObj) {
+            const pool = getCumulativeVocabPool();
+            const distractors = pool.filter(v => v.word.toLowerCase() !== targetWordObj.word.toLowerCase());
+            const shuffledDistractors = [...distractors].sort(() => Math.random() - 0.5).slice(0, 3);
+            return [targetWordObj, ...shuffledDistractors].sort(() => Math.random() - 0.5);
+        }
+
+        // Mode 2: 4지 선다형 그림·뜻 퀴즈 (2회 기회 제공)
+        function renderQuizMode(container, wordObj, autoSpeak, preserveState) {
+            if (!preserveState || quizOptions.length === 0) {
+                quizOptions = generateQuizOptions(wordObj);
+                quizSelectedWord = null;
+                quizWrongWords = new Set();
+                quizAttempts = 0;
+            }
+
+            const cleanLength = wordObj.word.replace(/[^a-zA-Z]/g, "").length;
+            const isSolvedOrDone = quizSelectedWord === wordObj.word || quizAttempts >= 2;
+
+            const optionsHtml = quizOptions.map(opt => {
+                const isWrongAttempt = quizWrongWords.has(opt.word);
+                const isThisCorrect = opt.word === wordObj.word;
+                let btnStyle = "bg-amber-50/80 hover:bg-amber-100 border-amber-200 text-slate-800";
+                let isDisabled = false;
+
+                if (isSolvedOrDone) {
+                    isDisabled = true;
+                    if (isThisCorrect) {
+                        btnStyle = "bg-emerald-100 border-emerald-400 text-emerald-900 ring-2 ring-emerald-300";
+                    } else if (isWrongAttempt) {
+                        btnStyle = "bg-rose-100 border-rose-400 text-rose-900";
+                    } else {
+                        btnStyle = "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+                    }
+                } else if (isWrongAttempt) {
+                    isDisabled = true;
+                    btnStyle = "bg-rose-100 border-rose-300 text-rose-800 opacity-75";
+                }
+
+                return `
+                    <button onclick="selectQuizOption('${opt.word.replace(/'/g, "\\'")}')" ${isDisabled ? "disabled" : ""}
+                        class="btn-3d w-full py-3.5 sm:py-4 px-3 rounded-2xl border-2 ${btnStyle} flex flex-col items-center justify-center transition-all">
+                        <span class="font-en text-lg sm:text-2xl font-bold">${opt.word}</span>
+                        ${(isSolvedOrDone || isWrongAttempt) ? `<span class="text-xs sm:text-sm font-bold mt-0.5 opacity-80">${opt.meaning}</span>` : ""}
+                    </button>
+                `;
+            }).join("");
+
+            container.innerHTML = `
+                <div class="relative inline-block mb-3 sm:mb-5">
+                    <div class="w-24 h-24 sm:w-44 sm:h-44 bg-gradient-to-b from-amber-50 to-orange-50/80 border-3 sm:border-4 border-amber-200 rounded-3xl sm:rounded-[2rem] flex items-center justify-center shadow-inner">
+                        <span class="text-5xl sm:text-8xl emoji-float">${wordObj.emoji}</span>
+                    </div>
+                    <button onclick="speakWord('${wordObj.word.replace(/'/g, "\\'")}')" 
+                            class="btn-3d absolute -bottom-1.5 -right-1.5 sm:-bottom-2 sm:-right-2 w-9 h-9 sm:w-12 sm:h-12 bg-amber-400 hover:bg-amber-500 text-white rounded-xl sm:rounded-2xl flex items-center justify-center transition-all" 
+                            title="발음 다시 듣기">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <h3 class="text-base sm:text-xl font-black text-slate-800 mb-1.5 sm:mb-2">그림과 뜻을 보고 알맞은 영어 단어를 고르세요!</h3>
+                <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-amber-100/90 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-amber-900 mb-4 sm:mb-6">
+                    <span>뜻: <strong class="text-orange-700">${wordObj.meaning}</strong></span>
+                    <span class="text-amber-400">•</span>
+                    <span class="text-slate-600">알파벳 ${cleanLength}글자</span>
+                </div>
+
+                <div class="w-full grid grid-cols-2 gap-2.5 sm:gap-3.5">
+                    ${optionsHtml}
+                </div>
+            `;
+
+            if (autoSpeak && !preserveState) {
+                setTimeout(() => speakWord(wordObj.word), 200);
+            }
+        }
+
+        function selectQuizOption(chosenWord) {
+            const state = getCurrentState();
+            const wordObj = getCurrentWordObj();
+            if (quizSelectedWord === wordObj.word || quizAttempts >= 2) return;
+
+            quizSelectedWord = chosenWord;
+
+            if (chosenWord === wordObj.word) {
+                state.completed.add(state.index);
+                playFeedbackSound("success");
+                showFeedback(`🎉 정답입니다! "${wordObj.word}" (${wordObj.meaning})`, "success");
+                setTimeout(() => speakWord(wordObj.word), 480);
+            } else {
+                quizAttempts++;
+                quizWrongWords.add(chosenWord);
+                playFeedbackSound("error");
+
+                if (quizAttempts === 1) {
+                    showFeedback(`🤔 아쉬워요! 한 번 더 맞힐 기회가 있어요! 다시 골라보세요.`, "error");
+                } else {
+                    showFeedback(`😢 두 번 모두 틀렸어요. 정답은 "${wordObj.word}" (${wordObj.meaning}) 입니다.`, "error");
+                    setTimeout(() => speakWord(wordObj.word), 380);
+                }
+            }
+            renderCard({ autoSpeak: false, preserveState: true });
+        }
+
+        // Mode 3: 철자 맞추기 (WORD UNSCRAMBLE - 2회 기회 제공)
+        function initScramble(word) {
+            const chars = word.split("");
+            scrambleLetters = chars.map((ch, idx) => ({ id: idx, char: ch, used: false }));
+            if (chars.length > 1) {
+                do {
+                    for (let i = scrambleLetters.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [scrambleLetters[i], scrambleLetters[j]] = [scrambleLetters[j], scrambleLetters[i]];
+                    }
+                } while (scrambleLetters.map(l => l.char).join("") === word);
+            }
+            selectedLetters = [];
+            scrambleAttempts = 0;
+        }
+
+        function renderUnscrambleMode(container, wordObj, autoSpeak, preserveState) {
+            if (!preserveState || scrambleLetters.length === 0) {
+                initScramble(wordObj.word);
+            }
+
+            const targetLength = wordObj.word.length;
+            const slotsHtml = Array.from({ length: targetLength }).map((_, i) => {
+                const letterObj = selectedLetters[i];
+                if (letterObj) {
+                    return `
+                        <button onclick="deselectLetter(${i})" class="w-9 h-10 sm:w-14 sm:h-14 bg-amber-500 text-white font-black text-xl sm:text-3xl rounded-lg sm:rounded-xl shadow-md hover:bg-amber-600 transition-all flex items-center justify-center">
+                            ${letterObj.char === ' ' ? '␣' : letterObj.char}
+                        </button>
+                    `;
+                }
+                return `
+                    <div class="w-9 h-10 sm:w-14 sm:h-14 bg-amber-50/60 border-2 border-dashed border-amber-300 rounded-lg sm:rounded-xl flex items-center justify-center text-amber-300 font-bold">
+                        _
+                    </div>
+                `;
+            }).join('');
+
+            const poolHtml = scrambleLetters.map((letterObj, idx) => {
+                if (letterObj.used) {
+                    return `
+                        <div class="w-9 h-10 sm:w-14 sm:h-14 bg-slate-100 border-2 border-slate-200 rounded-lg sm:rounded-xl opacity-35"></div>
+                    `;
+                }
+                return `
+                    <button onclick="selectLetter(${idx})" class="w-9 h-10 sm:w-14 sm:h-14 bg-yellow-100 hover:bg-yellow-200 active:scale-95 text-amber-950 border-2 border-amber-300 font-black text-xl sm:text-3xl rounded-lg sm:rounded-xl shadow-sm transition-all flex items-center justify-center">
+                        ${letterObj.char === ' ' ? '␣' : letterObj.char}
+                    </button>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-amber-100 text-amber-800 text-[11px] sm:text-xs font-extrabold rounded-full mb-2 sm:mb-3">WORD UNSCRAMBLE</span>
+                <div class="text-5xl sm:text-7xl mb-1.5 sm:mb-2">${wordObj.emoji}</div>
+                <p class="text-xl sm:text-2xl font-extrabold text-slate-800 mb-4 sm:mb-6">${wordObj.meaning}</p>
+
+                <!-- Answer Slots -->
+                <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-4 sm:mb-6 min-h-[44px] sm:min-h-[56px]">
+                    ${slotsHtml}
+                </div>
+
+                <!-- Scrambled Letter Pool -->
+                <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-4 sm:mb-6 min-h-[44px] sm:min-h-[56px]">
+                    ${poolHtml}
+                </div>
+
+                <!-- Helper Buttons -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button onclick="resetUnscramble()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold rounded-xl transition-colors">
+                        초기화 ↺
+                    </button>
+                    <button onclick="speakWord('${wordObj.word.replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold rounded-xl transition-colors">
+                        힌트 듣기 🔊
+                    </button>
+                </div>
+            `;
+
+            if (autoSpeak && !preserveState) {
+                setTimeout(() => speakWord(wordObj.word), 200);
+            }
+        }
+
+        function selectLetter(poolIdx) {
+            const wordObj = getCurrentWordObj();
+            if (selectedLetters.length >= wordObj.word.length) return;
+
+            const letterObj = scrambleLetters[poolIdx];
+            if (!letterObj || letterObj.used) return;
+
+            letterObj.used = true;
+            selectedLetters.push(letterObj);
+
+            if (selectedLetters.length === wordObj.word.length) {
+                const attempt = selectedLetters.map(x => x.char).join("");
+                if (attempt.toLowerCase() === wordObj.word.toLowerCase()) {
+                    const state = getCurrentState();
+                    state.completed.add(state.index);
+                    playFeedbackSound("success");
+                    showFeedback(`🎉 완벽해요! "${wordObj.word}" 철자를 맞췄습니다!`, "success");
+                    setTimeout(() => speakWord(wordObj.word), 480);
+                } else {
+                    scrambleAttempts++;
+                    playFeedbackSound("error");
+                    if (scrambleAttempts === 1) {
+                        showFeedback(`🤔 철자가 조금 달라요! 한 번 더 기회가 있어요. 글자를 눌러 수정해 보세요!`, "error");
+                    } else {
+                        showFeedback(`😢 두 번 모두 틀렸어요. 정답은 "${wordObj.word}" 입니다!`, "error");
+                        setTimeout(() => speakWord(wordObj.word), 380);
+                    }
+                }
+            }
+            renderCard({ autoSpeak: false, preserveState: true });
+        }
+
+        function deselectLetter(slotIdx) {
+            const removed = selectedLetters.splice(slotIdx, 1)[0];
+            if (removed) {
+                removed.used = false;
+            }
+            hideFeedback();
+            renderCard({ autoSpeak: false, preserveState: true });
+        }
+
+        function resetUnscramble() {
+            const prevAttempts = scrambleAttempts;
+            selectedLetters.forEach(item => { item.used = false; });
+            selectedLetters = [];
+            scrambleAttempts = prevAttempts;
+            hideFeedback();
+            renderCard({ autoSpeak: false, preserveState: true });
+        }
+
+        // Mode 4: 음성 인식 발음 연습 (80% 이상 유사도 정답 처리)
+        function renderSpeakingMode(container, wordObj) {
+            container.innerHTML = `
+                <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-amber-100 text-amber-800 text-[11px] sm:text-xs font-extrabold rounded-full mb-2 sm:mb-3">SPEAKING CHALLENGE</span>
+                <div class="text-5xl sm:text-8xl mb-2 sm:mb-3">${wordObj.emoji}</div>
+                <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mb-0.5 sm:mb-1">${wordObj.word}</h2>
+                <p class="text-sm sm:text-base font-mono text-amber-700 mb-1.5 sm:mb-2">${wordObj.phonetic}</p>
+                <p class="text-lg sm:text-xl font-bold text-slate-600 mb-4 sm:mb-6">${wordObj.meaning}</p>
+
+                <div class="flex flex-wrap justify-center items-center gap-2.5 sm:gap-4 mb-4 sm:mb-5 w-full">
+                    <button onclick="speakWord('${wordObj.word.replace(/'/g, "\\'")}')" class="px-4 py-2.5 sm:px-5 sm:py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm sm:text-base font-bold rounded-xl sm:rounded-2xl transition-colors flex items-center gap-1.5">
+                        <span>원어민 발음 🔊</span>
+                    </button>
+                    <button id="mic-btn" onclick="toggleSpeechRecognition()" class="px-5 py-2.5 sm:px-6 sm:py-3 ${isRecording ? 'bg-rose-600 recording-pulse' : 'bg-amber-500 hover:bg-amber-600'} text-white text-sm sm:text-base font-extrabold rounded-xl sm:rounded-2xl shadow-lg transition-all flex items-center gap-1.5">
+                        <span>${isRecording ? '듣고 있어요... 🎙️' : '말하기 시작 🎤'}</span>
+                    </button>
+                </div>
+
+                <div id="speech-result-box" class="w-full max-w-md bg-amber-50/70 border border-amber-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 text-xs sm:text-sm text-slate-600">
+                    버튼을 누르고 <strong>"${wordObj.word}"</strong>를 또박또박 읽어보세요.<br>
+                    <span class="text-[11px] sm:text-xs text-slate-400">(발음 유사도 80% 이상 시 정답 처리)</span>
+                </div>
+            `;
+        }
+
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) return;
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 3;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                renderCard({ autoSpeak: false, preserveState: true });
+            };
+
+            recognition.onresult = (event) => {
+                const state = getCurrentState();
+                const wordObj = getCurrentWordObj();
+                const target = wordObj.word.toLowerCase().trim();
+
+                let bestTranscript = "";
+                let highestSim = 0;
+
+                for (let i = 0; i < event.results[0].length; i++) {
+                    const transcript = event.results[0][i].transcript.toLowerCase().trim();
+                    const sim = calculateSimilarity(target, transcript);
+                    if (sim > highestSim) {
+                        highestSim = sim;
+                        bestTranscript = transcript;
+                    }
+                }
+
+                const percentage = Math.round(highestSim * 100);
+                const resultBox = document.getElementById("speech-result-box");
+
+                if (percentage >= 80) {
+                    state.completed.add(state.index);
+                    updateProgressBar();
+                    playFeedbackSound("success");
+                    if (resultBox) {
+                        resultBox.innerHTML = `
+                            <div class="text-emerald-700 font-extrabold text-base">🎉 통과! (유사도 ${percentage}%)</div>
+                            <div class="text-xs text-slate-500 mt-1">인식된 발음: "${bestTranscript}"</div>
+                        `;
+                    }
+                    showFeedback(`👏 훌륭해요! 발음 일치율 ${percentage}%로 정답입니다!`, "success");
+                } else {
+                    playFeedbackSound("error");
+                    if (resultBox) {
+                        resultBox.innerHTML = `
+                            <div class="text-rose-600 font-extrabold text-base">다시 한 번 도전! (유사도 ${percentage}%)</div>
+                            <div class="text-xs text-slate-500 mt-1">인식된 발음: "${bestTranscript || '(인식 불가)'}" (80% 이상 필요)</div>
+                        `;
+                    }
+                    showFeedback(`📢 유사도 ${percentage}%입니다. 80% 이상이 되도록 다시 읽어보세요!`, "error");
+                }
+            };
+
+            recognition.onerror = (event) => {
+                isRecording = false;
+                renderCard({ autoSpeak: false, preserveState: true });
+                if (event.error === "not-allowed") {
+                    showFeedback("🚫 마이크 권한이 차단되었어요! Chrome/Safari 브라우저에서 열거나 외부 호스팅 주소로 접속해 주세요.", "error");
+                } else {
+                    showFeedback(`마이크 인식 오류: ${event.error} (브라우저 마이크 권한을 확인해주세요)`, "error");
+                }
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                renderCard({ autoSpeak: false, preserveState: true });
+            };
+        }
+
+        function toggleSpeechRecognition() {
+            if (!recognition) {
+                showFeedback("이 브라우저는 음성 인식을 지원하지 않습니다. Chrome 브라우저를 권장합니다.", "error");
+                return;
+            }
+            if (isRecording) {
+                stopRecording();
+            } else {
+                hideFeedback();
+                try {
+                    recognition.start();
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+        }
+
+        function stopRecording() {
+            if (recognition && isRecording) {
+                try {
+                    recognition.stop();
+                } catch (e) {}
+            }
+            isRecording = false;
+        }
+
+        function calculateSimilarity(s1, s2) {
+            const clean1 = s1.replace(/[^a-z0-9]/g, '');
+            const clean2 = s2.replace(/[^a-z0-9]/g, '');
+            if (!clean1.length && !clean2.length) return 1.0;
+            if (!clean1.length || !clean2.length) return 0.0;
+
+            const matrix = Array.from({ length: clean1.length + 1 }, () => []);
+            for (let i = 0; i <= clean1.length; i++) matrix[i][0] = i;
+            for (let j = 0; j <= clean2.length; j++) matrix[0][j] = j;
+
+            for (let i = 1; i <= clean1.length; i++) {
+                for (let j = 1; j <= clean2.length; j++) {
+                    const cost = clean1[i - 1] === clean2[j - 1] ? 0 : 1;
+                    matrix[i][j] = Math.min(
+                        matrix[i - 1][j] + 1,
+                        matrix[i][j - 1] + 1,
+                        matrix[i - 1][j - 1] + cost
+                    );
+                }
+            }
+
+            const maxLen = Math.max(clean1.length, clean2.length);
+            return (maxLen - matrix[clean1.length][clean2.length]) / maxLen;
+        }
+
+        // ==========================================
+        // 6. Custom Toast Feedback Helper
+        // ==========================================
+        function showFeedback(message, type) {
+            const box = document.getElementById("feedback-msg");
+            box.textContent = message;
+            box.classList.remove("hidden", "bg-emerald-100", "text-emerald-800", "bg-rose-100", "text-rose-800");
+            if (type === "success") {
+                box.classList.add("bg-emerald-100", "text-emerald-800");
+            } else {
+                box.classList.add("bg-rose-100", "text-rose-800");
+            }
+        }
+
+        function hideFeedback() {
+            const box = document.getElementById("feedback-msg");
+            box.classList.add("hidden");
+        }
+    </script>
+</body>
+</html>
